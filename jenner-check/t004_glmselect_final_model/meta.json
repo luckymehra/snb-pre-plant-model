@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_glmselect_final_model",
+  "source_file": "02-multiple-regression.sas",
+  "source_blob_sha": "343e122c9d7b67747a0fa9337abd51d2a3d7af9e",
+  "source_commit": "36c77c8f5da597a22346c6ac6c83bb49ec24f8a0",
+  "notes": "final-model section: PROC MEANS, VARCLUS, CORR, GLMSELECT lasso; Excel partition sheet replaced by 80-row inline mock data."
+}

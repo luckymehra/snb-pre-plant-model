@@ -1,0 +1,59 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data risk;
+5          	input model$ run r2 class spec sens;
+6          datalines;
+67         ;
+68         run;
+
+NOTE: The data set WORK.RISK has 60 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         proc print data=&syslast (obs=5);
+70         run;
+
+NOTE: There were 5 observations read from the data set WORK.RISK.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         proc sort data=risk;
+73         	by model;
+74         run;
+NOTE: There were 60 observations read from the data set WORK.RISK.
+NOTE: The data set WORK.RISK has 60 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         proc means data=risk noprint;
+77         	by model;
+78         	var r2 class spec sens;
+79         	output out=risk_m mean= stderr= /autoname;
+80         run;
+NOTE: The data set WORK.RISK_M has 4 observations and 11 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc print data=risk_m;
+83         run;
+
+NOTE: There were 4 observations read from the data set WORK.RISK_M.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84

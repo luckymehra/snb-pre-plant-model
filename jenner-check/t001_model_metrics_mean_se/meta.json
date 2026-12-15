@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_model_metrics_mean_se",
+  "source_file": "07-mean-and-se-model-performance-metrics.sas",
+  "source_blob_sha": "883152d279941a34e2f8d2068f48c57fda650416",
+  "source_commit": "36c77c8f5da597a22346c6ac6c83bb49ec24f8a0",
+  "notes": "risk datalines of 15 runs x 4 models; mean and standard error of R2/class/spec/sens by model. Script is byte-identical to the original."
+}

@@ -1,0 +1,203 @@
+                                         prediction accuracy of RF on TEST DATA                                        1
+                                                                                  06:33 Tuesday, December 15, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: obs_dis                                               
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  7849.28060  7849.28060    463.36    <.0001
+                         Error                  18   304.91940    16.93997                    
+                         Corrected Total        19  8154.20000                                
+
+                               Root MSE             4.11582    R-Square            0.9626
+                               Dependent Mean      27.70000    Adj R-Sq            0.9605
+                               Coeff Var           14.85855
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -4.86334   1.77072     -2.75    0.0133
+                              pred_dis          1    1.21279   0.05634     21.53    <.0001
+
+
+                                         prediction accuracy of RF on TEST DATA                                        2
+                                                                                  06:33 Tuesday, December 15, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of DSB by DSB_pred
+
+                                          DSB       DSB_pred
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     10 |      1 |     11
+                                                   |  50.00 |   5.00 |  55.00
+                                                   |  90.91 |   9.09 |
+                                                   |  83.33 |  12.50 |
+                                          ---------+--------+--------+
+                                                 1 |      2 |      7 |      9
+                                                   |  10.00 |  35.00 |  45.00
+                                                   |  22.22 |  77.78 |
+                                                   |  16.67 |  87.50 |
+                                          ---------+--------+--------+
+                                          Total          12        8       20
+                                                      60.00    40.00   100.00
+
+
+                                         prediction accuracy of RF on TEST DATA                                        3
+                                                                                  06:33 Tuesday, December 15, 2026
+                                     percent correct classification of test dataset
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.8500000
+                                                      ------------
+
+
+                                         prediction accuracy of RF on TEST DATA                                        4
+                                                                                  06:33 Tuesday, December 15, 2026
+                                           sensitivity (% or true positives)
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.7777778
+                                                      ------------
+
+
+                                         prediction accuracy of RF on TEST DATA                                        5
+                                                                                  06:33 Tuesday, December 15, 2026
+                                           specificity (% or true negatives)
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.9090909
+                                                      ------------
+
+
+                                         prediction accuracy of RF on TEST DATA                                        6
+                                                                                  06:33 Tuesday, December 15, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: obs_dis                                               
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  7335.38648  7335.38648    382.26    <.0001
+                         Error                  18   345.41352    19.18964                    
+                         Corrected Total        19  7680.80000                                
+
+                               Root MSE             4.38060    R-Square            0.9550
+                               Dependent Mean      27.40000    Adj R-Sq            0.9525
+                               Coeff Var           15.98758
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -3.83196   1.87383     -2.04    0.0558
+                              pred_dis          1    1.17856   0.06028     19.55    <.0001
+
+
+                                         prediction accuracy of RF on TEST DATA                                        7
+                                                                                  06:33 Tuesday, December 15, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of DSB by DSB_pred
+
+                                          DSB       DSB_pred
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |      9 |      2 |     11
+                                                   |  45.00 |  10.00 |  55.00
+                                                   |  81.82 |  18.18 |
+                                                   |  81.82 |  22.22 |
+                                          ---------+--------+--------+
+                                                 1 |      2 |      7 |      9
+                                                   |  10.00 |  35.00 |  45.00
+                                                   |  22.22 |  77.78 |
+                                                   |  18.18 |  77.78 |
+                                          ---------+--------+--------+
+                                          Total          11        9       20
+                                                      55.00    45.00   100.00
+
+
+                                         prediction accuracy of RF on TEST DATA                                        8
+                                                                                  06:33 Tuesday, December 15, 2026
+                                     percent correct classification of test dataset
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.8000000
+                                                      ------------
+
+
+                                         prediction accuracy of RF on TEST DATA                                        9
+                                                                                  06:33 Tuesday, December 15, 2026
+                                           sensitivity (% or true positives)
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.7777778
+                                                      ------------
+
+
+                                         prediction accuracy of RF on TEST DATA                                       10
+                                                                                  06:33 Tuesday, December 15, 2026
+                                           specificity (% or true negatives)
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : match
+
+                                                              Mean
+                                                      ------------
+                                                         0.8181818
+                                                      ------------
+

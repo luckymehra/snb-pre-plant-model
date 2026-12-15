@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T06:33:07.299602Z",
+  "_captured_run_id": "r_18e42f6af321403c8b5b24c7fcff032a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.SNB1 has 60 observations and 5 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: PROCEDURE SURVEYSELECT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
