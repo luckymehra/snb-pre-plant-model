@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_rf_test_accuracy",
+  "source_file": "06-model-performance-metrics.sas",
+  "source_blob_sha": "00c0ab1f1216bd216c984eb5b4b2159c913ac3f8",
+  "source_commit": "36c77c8f5da597a22346c6ac6c83bb49ec24f8a0",
+  "notes": "%rf macro (PROC REG, FREQ, MEANS accuracy/sensitivity/specificity); Excel prediction sheet replaced by 20-row inline mock data, ODS PDF path made relative, 2 calls kept."
+}

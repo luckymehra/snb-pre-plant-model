@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_datasplit",
+  "source_file": "01-data-splitting-training-validation-test.sas",
+  "source_blob_sha": "2e45ef415e0ba142616c89ea68057bc2b7fdd70d",
+  "source_commit": "36c77c8f5da597a22346c6ac6c83bb49ec24f8a0",
+  "notes": "%datasplit macro (70/20/10 SURVEYSELECT split); Excel import replaced by 60-row inline mock snb1, export path made relative, 2 calls kept."
+}

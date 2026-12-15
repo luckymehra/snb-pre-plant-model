@@ -1,0 +1,231 @@
+                                                   The Jenner System              06:33 Tuesday, December 15, 2026     1
+
+                                                  The MEANS Procedure
+
+                    Variable      N            Mean         Std Dev         Minimum         Maximum
+                    -------------------------------------------------------------------------------
+                    longitude    80     -90.0363000       0.8853911     -91.4490000     -88.5100000
+                    latitude     80      40.0093500       0.8511593      38.5010000      41.4880000
+                    -------------------------------------------------------------------------------
+
+
+                                                   The Jenner System              06:33 Tuesday, December 15, 2026     2
+
+                                                 The VARCLUS Procedure
+                                      Oblique Principal Component Cluster Analysis
+
+                                      Observations        80  Proportion         0
+                                      Variables            8  Maxeigen         0.9
+
+                                            Clustering algorithm converged.
+
+                                             Cluster Summary for 1 Cluster                  
+
+                                                 Cluster   Variation  Proportion    Second
+                            Cluster    Members  Variation  Explained   Explained  Eigenvalue
+                            --------  --------  ---------  ---------  ----------  ----------
+                            1                8          8   1.554715      0.1943      1.3210
+
+                                Total variation explained = 1.554715 Proportion = 0.1943
+
+Cluster 1 will be split because it has the largest second eigenvalue, 1.321023, which is greater than the MAXEIGEN=0.9 value.
+
+                                            Clustering algorithm converged.
+
+                                             Cluster Summary for 2 Clusters                 
+
+                                                 Cluster   Variation  Proportion    Second
+                            Cluster    Members  Variation  Explained   Explained  Eigenvalue
+                            --------  --------  ---------  ---------  ----------  ----------
+                            1                3          3   1.314969      0.4383      0.8861
+                            2                5          5   1.478675      0.2957      1.0541
+
+                                Total variation explained = 2.793645 Proportion = 0.3492
+
+                                                      2 Clusters                          
+
+                                                        R-squared with
+                             Cluster    Variable   Own Cluster  Next Closest  1-R**2 Ratio
+                             ---------  ---------  -----------  ------------  ------------
+                             Cluster 1  longitude       0.4171        0.0181        0.5936
+                                        seedrtR         0.3863        0.0009        0.6142
+                                        PCR             0.5115        0.0003        0.4886
+                             Cluster 2  latitude        0.2403        0.0071        0.7651
+                                        residueM        0.5025        0.0007        0.4978
+                                        hostres         0.4889        0.0099        0.5162
+                                        seedtrtR        0.1615        0.0067        0.8441
+                                        tillR           0.0854        0.0005        0.9151
+
+Cluster 2 will be split because it has the largest second eigenvalue, 1.054102, which is greater than the MAXEIGEN=0.9 value.
+
+                                            Clustering algorithm converged.
+
+                                             Cluster Summary for 3 Clusters                 
+
+                                                 Cluster   Variation  Proportion    Second
+                            Cluster    Members  Variation  Explained   Explained  Eigenvalue
+                            --------  --------  ---------  ---------  ----------  ----------
+                            1                3          3   1.314969      0.4383      0.8861
+                            2                2          2   1.147501      0.5738      0.8525
+                            3                3          3   1.354535      0.4515      0.9624
+
+                                Total variation explained = 3.817006 Proportion = 0.4771
+
+                                                      3 Clusters                          
+
+                                                        R-squared with
+                             Cluster    Variable   Own Cluster  Next Closest  1-R**2 Ratio
+                             ---------  ---------  -----------  ------------  ------------
+                             Cluster 1  longitude       0.4171        0.0302        0.6010
+                                        seedrtR         0.3863        0.0065        0.6177
+                                        PCR             0.5115        0.0018        0.4893
+                             Cluster 2  latitude        0.5738        0.0211        0.4354
+                                        seedtrtR        0.5738        0.0096        0.4304
+                             Cluster 3  residueM        0.6029        0.0181        0.4044
+                                        hostres         0.6195        0.0171        0.3872
+                                        tillR           0.1321        0.0008        0.8685
+
+Cluster 3 will be split because it has the largest second eigenvalue, 0.962356, which is greater than the MAXEIGEN=0.9 value.
+
+                                            Clustering algorithm converged.
+
+                                             Cluster Summary for 4 Clusters                 
+
+                                                 Cluster   Variation  Proportion    Second
+                            Cluster    Members  Variation  Explained   Explained  Eigenvalue
+                            --------  --------  ---------  ---------  ----------  ----------
+                            1                3          3   1.314969      0.4383      0.8861
+                            2                2          2   1.147501      0.5738      0.8525
+                            3                2          2   1.316246      0.6581      0.6838
+                            4                1          1          1      1.0000            
+
+                                Total variation explained = 4.778716 Proportion = 0.5973
+
+                                                      4 Clusters                          
+
+                                                        R-squared with
+                             Cluster    Variable   Own Cluster  Next Closest  1-R**2 Ratio
+                             ---------  ---------  -----------  ------------  ------------
+                             Cluster 1  longitude       0.4171        0.0322        0.6022
+                                        seedrtR         0.3863        0.0065        0.6177
+                                        PCR             0.5115        0.0025        0.4897
+                             Cluster 2  latitude        0.5738        0.0174        0.4338
+                                        seedtrtR        0.5738        0.0135        0.4321
+                             Cluster 3  residueM        0.6581        0.0181        0.3482
+                                        hostres         0.6581        0.0171        0.3478
+                             Cluster 4  tillR           1.0000        0.0103        0.0000
+
+                                     No cluster meets the criterion for splitting.
+
+                                          Proportion
+                                 Total        of       Minimum     Maximum
+                               Variation  Variation   Proportion    Second     Minimum    Maximum
+                               Explained  Explained   Explained   Eigenvalue  R-squared    1-R**2
+                    Number of     by          by         by a        in a       for a    Ratio for
+                     Clusters   Clusters    Clusters     Cluster     Cluster   Variable  a Variable
+                    ---------  ---------  ----------  ----------  ----------  ---------  ----------
+                            1   1.554715      0.1943      0.1943    1.321023     0.0067            
+                            2   2.793645      0.3492      0.2957    1.054102     0.0854      0.9151
+                            3   3.817006      0.4771      0.4383    0.962356     0.1321      0.8685
+                            4   4.778716      0.5973      0.4383    0.886135     0.3863      0.6177
+
+
+                                                   The Jenner System              06:33 Tuesday, December 15, 2026     3
+
+                                                   The CORR Procedure
+
+                                       Spearman Correlation Coefficients, N = 80
+                                              Prob > |r| under H0: Rho=0
+
+            longitude      latitude      residueM       hostres      seedtrtR       seedrtR         tillR           PCR
+
+maxdisM      -0.48772       0.68260      -0.02106       0.10663       0.04911      -0.17941      -0.18512       0.25098
+               <.0001        <.0001        0.8529        0.3465        0.6653        0.1113        0.1002        0.0247
+
+                                                   The Jenner System              06:33 Tuesday, December 15, 2026     4
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information                 
+
+                                   Data Set                        WORK.SNB1         
+                                   Dependent Variable              maxdisM           
+                                   Selection Method                LASSO             
+                                   Stop Criterion                  Significance Level
+                                   Choose Criterion                Adjusted R-Square 
+                                   Entry Significance Level (SLE)  0.1               
+                                   Stay Significance Level (SLS)   0.1               
+                                   Effect Hierarchy Enforced       None              
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                       Dimensions          
+
+                                             Number of Effects           19
+                                             Number of Parameters        19
+
+                                                LASSO Selection Summary                                
+
+                     Step  Effect Entered       Effect Removed     Number Effects In  Adjusted R-Square
+                 --------  -------------------  -----------------  -----------------  -----------------
+                        0  Intercept                                               1             0.0000
+                        1  latitude*latitude                                       2             0.2224
+                        2  longitude                                               3             0.5632
+                        3  hostres                                                 4             0.5795
+                        4  seedtrtR*residueM                                       5             0.5972
+                        5  seedrtR                                                 6             0.5992
+                        6  residueM*residueM                                       7             0.5953
+                        7  seedtrtR*hostres                                        8             0.6158
+                        8                       seedtrtR*residueM                  7             0.6760
+                        9  latitude                                                8             0.6968
+                       10                       latitude*latitude                  7            0.7070*
+                       11  seedrtR*residueM                                        8             0.7061
+                       12  seedtrtR*latitude                                       9             0.7042
+                       13  seedtrtR*residueM                                      10             0.7014
+                       14  seedrtR*hostres                                        11             0.6989
+                       15  residueM                                               12             0.6994
+                       16  seedtrtR*longitude                                     13             0.6991
+                       17  seedrtR*longitude                                      14             0.6981
+                       18  seedrtR*latitude                                       15             0.6991
+                       19  seedtrtR                                               16             0.6978
+                       20  latitude*latitude                                      17             0.6970
+                       21  longitude*longitude                                    18             0.6921
+
+                                              * Optimal Value of Criterion
+
+                                                     Selected Model                                     
+
+                The selected model, based on Adjusted R-Square, is the model at Step 10.                
+                Effects: Intercept latitude longitude hostres seedrtR residueM*residueM seedtrtR*hostres
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   6      9397.28932   1566.21489     32.77
+                            Error                  73      3489.09555     47.79583          
+                            Corrected Total        79           12886                       
+
+                                               Root MSE          6.91345
+                                               Dependent Mean   40.77625
+                                               R-Square           0.7292
+                                               Adj R-Sq           0.7070
+                                               AIC             398.02970
+                                               AICC            400.05786
+                                               SBC             332.70388
+
+                                                  Parameter Estimates           
+
+                                        Parameter                DF     Estimate
+                                        -----------------  --------  -----------
+                                        Intercept                 1  -914.419819
+                                        latitude                  1     9.797850
+                                        longitude                 1    -6.144905
+                                        hostres                   1     1.602093
+                                        seedrtR                   1    -2.398131
+                                        residueM*residueM         1     2.463208
+                                        seedtrtR*hostres          1     0.531606
+
+

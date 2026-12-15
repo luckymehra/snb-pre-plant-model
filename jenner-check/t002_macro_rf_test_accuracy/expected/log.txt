@@ -1,0 +1,228 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-in for the 'RF pred test_<n>.xlsx' prediction sheets */
+5          data rfmock_1;
+6          	input obs_dis pred_dis;
+7          datalines;
+28         ;
+29         run;
+
+NOTE: The data set WORK.RFMOCK_1 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         data rfmock_2;
+31         	input obs_dis pred_dis;
+32         datalines;
+53         ;
+54         run;
+
+NOTE: The data set WORK.RFMOCK_2 has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         %macro rf(ds_th=30, subset=1);
+57         data snb;
+58         	set rfmock_&subset;
+59         run;
+60         data snb1;
+61         	set snb;
+62         	if obs_dis < &ds_th then DSB=0;
+63         	else DSB=1;
+64         	if pred_dis < &ds_th then DSB_pred=0;
+65         	else DSB_pred=1;
+66         run;
+67
+68         ods pdf file= "MaxDS &ds_th th RF_&subset..pdf";
+69
+70         title1'prediction accuracy of RF on TEST DATA';
+71         proc reg data=snb1;
+72         	model obs_dis= pred_dis;
+73         run;
+74
+75         proc freq data=snb1;
+76         	table DSB*DSB_pred /out=cellcounts;
+77         run;
+78
+79         data cellcounts;
+80         	set cellcounts;
+81         	match=0;
+82         	if DSB=DSB_pred then match=1;
+83         run;
+84
+85         title2'percent correct classification of test dataset';
+86         proc means data=cellcounts mean;
+87         	freq count;
+88         	var match;
+89         run;
+90
+91         title2'sensitivity (% or true positives)';
+92         data cellcounts1;
+93         	set cellcounts;
+94         	if DSB=1;
+95         run;
+96         proc means data=cellcounts1 mean;
+97         	freq count;
+98         	var match;
+99         run;
+100
+101        title2'specificity (% or true negatives)';
+102        data cellcounts2;
+103        	set cellcounts;
+104        	if DSB=0;
+105        run;
+106        proc means data=cellcounts2 mean;
+107        	freq count;
+108        	var match;
+109        run;
+110        title;
+111
+112        ods pdf close;
+113
+114        %mend rf;
+115
+116        %rf(ds_th=30, subset=1);
+
+NOTE: There were 20 observations read from the data set WORK.RFMOCK_1.
+NOTE: The data set WORK.SNB has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.SNB.
+NOTE: The data set WORK.SNB1 has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.CELLCOUNTS has 4 observations and 4 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS1 has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS2 has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_492f476463e84736bebfa8ffb011d10a/MaxDS 30 th RF_1.pdf.
+117        %rf(ds_th=30, subset=2);
+
+NOTE: There were 20 observations read from the data set WORK.RFMOCK_2.
+NOTE: The data set WORK.SNB has 20 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.SNB.
+NOTE: The data set WORK.SNB1 has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The data set WORK.CELLCOUNTS has 4 observations and 4 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS1 has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.CELLCOUNTS.
+NOTE: The data set WORK.CELLCOUNTS2 has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_492f476463e84736bebfa8ffb011d10a/MaxDS 30 th RF_2.pdf.
